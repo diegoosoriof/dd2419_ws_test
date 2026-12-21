@@ -1,16 +1,14 @@
 [package.build.backend]
-channels = [
-  "https://prefix.dev/conda-forge",
-]
+channels = ["https://prefix.dev/conda-forge"]
 name = "pixi-build-ros"
 version = "*"
 
 [package.build.config]
 extra-input-globs = [
-    "launch/**/*.xml",
-    "launch/**/*.py",
-    "launch/**/*.yaml",
-    "rviz/**/*.rviz",
+  "completion/*",
+  "launch/**/*.yaml",
+  "launch/**/*.xml",
+  "launch/**/*.py",
 ]
 
 [package.host-dependencies]
