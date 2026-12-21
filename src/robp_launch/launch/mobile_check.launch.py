@@ -1,0 +1,63 @@
+import os
+from launch import LaunchDescription
+from launch_ros.actions import Node
+from launch_ros.substitutions import FindPackageShare
+from launch.substitutions import PathJoinSubstitution
+from launch.actions import IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource, FrontendLaunchDescriptionSource
+
+def generate_launch_description():
+
+    # 2. Phidgets (motors and IMU)
+    launch_phidgets = IncludeLaunchDescription(
+        FrontendLaunchDescriptionSource(
+            PathJoinSubstitution([
+                FindPackageShare('robp_launch'),
+                'launch',
+                'phidgets_launch.yaml'
+            ])
+        )
+    )
+
+    # 3. Lidar (RPLidar)
+    launch_lidar = IncludeLaunchDescription(
+        FrontendLaunchDescriptionSource(
+            PathJoinSubstitution([
+                FindPackageShare('robp_launch'),
+                'launch',
+                'lidar_launch.yaml'
+            ])
+        )
+    )
+
+    # 4. Odometry V2
+    odom_params = PathJoinSubstitution([
+        FindPackageShare('odometry'),
+        'config',
+        'odometry.yaml'
+    ])
+    
+    odom_node = Node(
+        package='odometry',
+        executable='odometry',
+        name='odometry',
+        output='screen',
+        parameters=[odom_params],
+    )
+
+    launch_static_transforms = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            PathJoinSubstitution([
+                FindPackageShare('robp_launch'),
+                'launch',
+                'static_transforms.launch.py'
+            ])
+        )
+    ) 
+
+    return LaunchDescription([
+        launch_phidgets,
+        # launch_lidar,
+        odom_node,
+        launch_static_transforms,
+    ])
