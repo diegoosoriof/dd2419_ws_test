@@ -1,0 +1,15 @@
+
+odometry:
+  ros__parameters:
+    mode: "imu" # for theta angle, use imu or encoder ["imu", "encoder"] 
+    enable_path_verbose: False # Whether to publish the whole path or not
+
+    robot_dynamic:
+      wheel_radius: 0.0475
+      base: 3.0793e-01
+      ticks_per_rev: 3072
+    
+    imu_angle_estimation:
+      moving_avg_window_size: 12 # Size fo the window on the moving avg fir filter
+      max_size_theta_buffer: 100 # Maximum size on the theta buffer to retain angles
+
