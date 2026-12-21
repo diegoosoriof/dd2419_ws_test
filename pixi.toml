@@ -30,13 +30,13 @@ ros-jazzy-tf2-tools = ">=0.36.15,<0.37"
 ros-jazzy-turtlesim = ">=1.8.3,<2"
 
 # Course packages
-ros-jazzy-robp-boot-camp-launch = { path = "src/robp_boot_camp/robp_boot_camp_launch" }
+# ros-jazzy-robp-boot-camp-launch = { path = "src/robp_boot_camp/robp_boot_camp_launch" }
 ros-jazzy-robp-interfaces = { path = "src/robp_robot/robp_interfaces" }
 
 # Aruco
-ros-jazzy-aruco = { path = "src/aruco_ros/aruco" }
-ros-jazzy-aruco-msgs = { path = "src/aruco_ros/aruco_msgs" }
-ros-jazzy-aruco-ros = { path = "src/aruco_ros/aruco_ros" }
+#ros-jazzy-aruco = { path = "src/aruco_ros/aruco" }
+#ros-jazzy-aruco-msgs = { path = "src/aruco_ros/aruco_msgs" }
+#ros-jazzy-aruco-ros = { path = "src/aruco_ros/aruco_ros" }
 
 # Boot camp part 1
 ros-jazzy-learning-tf2-py = { path = "src/learning_tf2_py" }
