@@ -24,6 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'teleop_velocity_cmd = sanity_check.teleop_velocity_cmd:main',
+            'wheel_controller = sanity_check.wheel_controller:main',
         ],
     },
 )

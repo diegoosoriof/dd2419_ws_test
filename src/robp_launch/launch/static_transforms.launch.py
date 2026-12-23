@@ -9,24 +9,6 @@ from launch.substitutions import PathJoinSubstitution
 def generate_launch_description():
 
     # map -> odom static transform
-    # TODO eventually it should be broadcasted by the node that reads the workspace
-    baselink_to_odom = Node(
-        package='tf2_ros',
-        executable='static_transform_publisher',
-        name='odom_to_baselink',
-        arguments=[
-            '--x', '0',
-            '--y', '0',
-            '--z', '0',
-            '--qx', '0',
-            '--qy', '0',
-            '--qz', '0',
-            '--qw', '1',
-            '--frame-id', 'odom',
-            '--child-frame-id', 'base_link'
-        ],
-        output='screen'
-    )
     # --- Read the starting position from map.csv ---
     map_file = 'workspaces/workspace_1/map.csv'
     start_x, start_y, start_yaw = 0.0, 0.0, 0.0
@@ -117,5 +99,4 @@ def generate_launch_description():
         camera_to_base_link_tf,
         lidar_to_base_link_tf,
         arm_base_to_base_link_tf,
-        baselink_to_odom,
     ])

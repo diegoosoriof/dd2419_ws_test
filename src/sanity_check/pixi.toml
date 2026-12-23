@@ -5,17 +5,20 @@ version = "*"
 
 [package.build.config]
 extra-input-globs = [
-  "completion/*",
-  "launch/**/*.yaml",
-  "launch/**/*.xml",
-  "launch/**/*.py",
+  "**/*.py",
 ]
 
 [package.host-dependencies]
 ros2-distro-mutex = ">=0.13,<0.14"
+ros-jazzy-interfaces = { path = "../interfaces" }
+ros-jazzy-robp-interfaces = { path = "../robp_interfaces" }
 
 [package.build-dependencies]
 ros2-distro-mutex = ">=0.13,<0.14"
+ros-jazzy-interfaces = { path = "../interfaces" }
+ros-jazzy-robp-interfaces = { path = "../robp_interfaces" }
 
 [package.run-dependencies]
 ros2-distro-mutex = ">=0.13,<0.14"
+ros-jazzy-interfaces = { path = "../interfaces" }
+ros-jazzy-robp-interfaces = { path = "../robp_interfaces" }

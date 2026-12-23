@@ -73,6 +73,10 @@ ros-jazzy-robp-autocomplete = { path = "src/robp_autocomplete" }
 ros-jazzy-robp-interfaces = { path = "src/robp_interfaces" }
 ros-jazzy-robp-launch = { path = "src/robp_launch" }
 
+# Project packages
+ros-jazzy-interfaces = { path = "src/interfaces" }
+ros-jazzy-sanity-check = { path = "src/sanity_check" }
+
 # Boot camp
 ros-jazzy-learning-tf2-py = { path = "src/learning_tf2_py" }
 ros-jazzy-odometry = { path = "src/odometry" }
