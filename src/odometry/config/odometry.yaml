@@ -2,7 +2,7 @@
 odometry:
   ros__parameters:
     mode: "imu" # for theta angle, use imu or encoder ["imu", "encoder"] 
-    enable_path_verbose: False # Whether to publish the whole path or not
+    enable_path_verbose: True # Whether to publish the whole path or not
 
     robot_dynamic:
       wheel_radius: 0.0475
