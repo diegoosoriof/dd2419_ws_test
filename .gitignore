@@ -60,3 +60,4 @@ bags/*
 
 # VS Code
 .vscode
+.pixi/
