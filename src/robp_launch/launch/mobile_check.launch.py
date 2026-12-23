@@ -30,6 +30,16 @@ def generate_launch_description():
         )
     )
 
+    launch_realsense = IncludeLaunchDescription(
+        FrontendLaunchDescriptionSource(
+            PathJoinSubstitution([
+                FindPackageShare('robp_launch'),
+                'launch',
+                'realsense_launch.yaml'
+            ])
+        )
+    )
+
     # 4. Odometry V2
     odom_params = PathJoinSubstitution([
         FindPackageShare('odometry'),
@@ -67,8 +77,9 @@ def generate_launch_description():
 
     return LaunchDescription([
         launch_phidgets,
-        # launch_lidar,
+        launch_lidar,
         odom_node,
         launch_static_transforms,
         wheel_controller_node,
+        launch_realsense,
     ])
